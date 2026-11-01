@@ -1217,5 +1217,49 @@
         );
       });
     </script>
+  
+  <script>
+    (function () {
+      if (!window.posthog || typeof window.posthog.capture !== "function") return;
+      var pagePath = window.location.pathname.replace(/\/$/, "") || "/";
+      var appByPath = {
+        "/": "Hempon Group Downloads",
+        "/farmora": "Farmora",
+        "/invoice-easy": "InvoiceEasy",
+        "/landlord-ledger": "Landlord Ledger",
+        "/finai": "FinAI",
+        "/devpilot": "DevPilot",
+        "/website-creation": "Website Creation"
+      };
+      var appName = appByPath[pagePath] || "Hempon Group Downloads";
+      window.posthog.capture("downloads_page_viewed", {
+        app: appName,
+        page_path: window.location.pathname,
+        page_title: document.title
+      });
+      document.addEventListener("click", function (event) {
+        var link = event.target.closest && event.target.closest("a");
+        if (!link) return;
+        if (link.hasAttribute("download") || /\.apk(?:$|[?#])/i.test(link.href)) {
+          var trackedApp = link.getAttribute("data-posthog-app") || appName;
+          window.posthog.capture("app_download_clicked", {
+            app: trackedApp,
+            platform: "Android",
+            link_url: link.href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+        var cardLink = link.closest("[data-app]");
+        if (cardLink) {
+          window.posthog.capture("app_page_opened", {
+            app: cardLink.getAttribute("data-app"),
+            destination: link.href,
+            source_page: window.location.pathname
+          });
+        }
+      }, true);
+    })();
+  </script>
   </body>
 </html>
