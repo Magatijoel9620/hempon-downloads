@@ -165,3 +165,72 @@ body[data-page="website-creation"] .form-note { max-width:54ch; }
 @media (prefers-reduced-motion: reduce) {
   body[data-page] .app-card, body[data-page] .visual .app-icon, body[data-page] .filter-chip { transition:none !important; }
 }
+
+/* App-page visual panels: keep product marks and capability labels in separate flow. */
+body[data-page="farmora"] .visual,
+body[data-page="landlord-ledger"] .visual,
+body[data-page="invoice-easy"] .visual,
+body[data-page="finai"] .visual,
+body[data-page="devpilot"] .visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 360px;
+  padding: 30px 24px 24px;
+}
+
+body[data-page="farmora"] .visual .app-icon,
+body[data-page="landlord-ledger"] .visual .app-icon,
+body[data-page="invoice-easy"] .visual .app-icon,
+body[data-page="finai"] .visual .app-icon,
+body[data-page="devpilot"] .visual .app-icon {
+  flex: 0 0 auto;
+  width: clamp(112px, 11vw, 136px);
+  height: clamp(112px, 11vw, 136px);
+  z-index: 1;
+}
+
+body[data-page="farmora"] .visual .visual-label,
+body[data-page="landlord-ledger"] .visual .visual-label,
+body[data-page="invoice-easy"] .visual .visual-label,
+body[data-page="finai"] .visual .visual-label,
+body[data-page="devpilot"] .visual .visual-label {
+  position: static;
+  inset: auto;
+  order: 3;
+  margin: 0;
+  text-align: center;
+}
+
+body[data-page="farmora"] .visual .product-capabilities,
+body[data-page="landlord-ledger"] .visual .product-capabilities,
+body[data-page="invoice-easy"] .visual .product-capabilities,
+body[data-page="finai"] .visual .product-capabilities,
+body[data-page="devpilot"] .visual .product-capabilities {
+  position: static;
+  inset: auto;
+  order: 2;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  z-index: 2;
+}
+
+@media (max-width: 800px) {
+  body[data-page="farmora"] .visual,
+  body[data-page="landlord-ledger"] .visual,
+  body[data-page="invoice-easy"] .visual,
+  body[data-page="finai"] .visual,
+  body[data-page="devpilot"] .visual {
+    min-height: 320px;
+    gap: 14px;
+    padding: 26px 18px 22px;
+  }
+}
