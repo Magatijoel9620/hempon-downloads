@@ -7,17 +7,17 @@
     <link rel="icon" type="image/png" href="HG.png" />
     <meta
       name="description"
-      content="Official Hempon Group apps, product links and website creation services."
+      content="Discover official Hempon Group apps for farm operations, rental management, invoicing, business finance and productivity. Download Android apps or open web applications."
     />
-    <meta property="og:title" content="Hempon Group — Get Our Apps" />
+    <meta property="og:title" content="Hempon Group Downloads — Official Apps & Web Tools" />
     <meta
       property="og:description"
-      content="Get the official Hempon Group app for your business."
+      content="Discover official Hempon Group apps for business operations, finance and productivity. Download Android apps or open web tools online."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://downloads.hempongroup.co.ke/" />
     <link rel="canonical" href="https://downloads.hempongroup.co.ke/" />
-    <title>Get Our Apps | Hempon Group</title>
+    <title>Official Apps &amp; Web Tools | Hempon Group</title>
     <style>
       :root {
         color-scheme: dark;
@@ -807,8 +807,9 @@
       });
     </script>
       <link rel="stylesheet" href="/assets/css/shared.css" />
+    <link rel="stylesheet" href="/assets/css/conversion.css" />
   </head>
-  <body><a class="skip-link" href="#main-content">Skip to content</a>
+  <body data-page="catalogue"><a class="skip-link" href="#main-content">Skip to content</a>
     <div class="announcement">
       Official app downloads. <span>Built by Hempon Group.</span>
     </div>
@@ -827,7 +828,7 @@
           >
         </a>
         <nav class="nav-links" aria-label="Main navigation">
-          <a class="mobile-hide" href="#apps">Our apps</a
+          <a class="mobile-hide" href="#apps">Explore apps</a><a class="mobile-hide" href="/website-creation/">Website services</a
           ><a class="nav-cta" href="https://www.hempongroup.co.ke/"
             >Main website ↗</a
           >
@@ -841,17 +842,16 @@
             <span class="live-dot"></span> Practical tools. Real work.
           </div>
           <h1>
-            Good software.<br /><span class="gradient">Simpler business.</span>
+            The right tools.<br /><span class="gradient">For the work ahead.</span>
           </h1>
           <p class="hero-copy">
-            Explore practical business apps, productivity tools and finance
-            software — or tell us about the website your business needs.
+            Discover practical tools for managing a farm, rental properties, invoicing, business finances and everyday projects. Choose an app to see what it does and how to get started.
           </p>
           <div class="actions">
             <a class="button primary" href="#apps"
-              >Choose an app <span aria-hidden="true">↘</span></a
-            ><a class="button secondary" href="https://www.hempongroup.co.ke/"
-              >About Hempon Group ↗</a
+              >Explore the apps <span aria-hidden="true">↘</span></a
+            ><a class="button secondary" href="/website-creation/"
+              >Need a website? ↗</a
             >
           </div>
           <div class="trust">
@@ -862,7 +862,7 @@
         </div>
       </section>
       <section class="section" id="apps">
-        <div class="container">
+        <div class="container" data-catalogue>
           <div class="section-heading">
             <div>
               <div class="kicker">The Hempon collection</div>
@@ -875,6 +875,17 @@
             </div>
             <div class="platform">↗ Android + web options</div>
           </div>
+          <div class="catalogue-tools" aria-label="Find an application" hidden>
+            <label class="catalogue-search">
+              <input type="search" data-catalogue-search placeholder="Search apps by name or what you need…" aria-label="Search applications" />
+            </label>
+            <div class="catalogue-filters" role="group" aria-label="Filter applications by platform">
+              <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All apps</button>
+              <button class="filter-chip" type="button" data-filter="android" aria-pressed="false">Android</button>
+              <button class="filter-chip" type="button" data-filter="web" aria-pressed="false">Web apps</button>
+              <button class="filter-chip" type="button" data-filter="service" aria-pressed="false">Services</button>
+            </div>
+          </div>
           <div class="apps">
             <article
               class="app-card"
@@ -883,7 +894,7 @@
               tabindex="0"
               role="link"
               aria-label="Explore Farmora"
-            >
+             data-platform="android web">
               <div class="app-top">
                 <div class="app-icon">
                   <img src="farmora_icon.png" alt="Farmora app icon" />
@@ -929,7 +940,7 @@
               tabindex="0"
               role="link"
               aria-label="Explore Landlord Ledger"
-            >
+             data-platform="android web">
               <div class="app-top">
                 <div class="app-icon">
                   <img src="launcher.png" alt="Landlord Ledger app icon" />
@@ -979,7 +990,7 @@
               tabindex="0"
               role="link"
               aria-label="Explore InvoiceEasy"
-            >
+             data-platform="android">
               <div class="app-top">
                 <div class="app-icon">
                   <img src="InvoiceEasy_Logo.png" alt="InvoiceEasy app logo" />
@@ -1020,7 +1031,7 @@
               tabindex="0"
               role="link"
               aria-label="Explore DevPilot"
-            >
+             data-platform="web">
               <div class="app-top">
                 <div class="app-icon">
                   <img src="HG.png" alt="Hempon Group logo for DevPilot" />
@@ -1061,7 +1072,7 @@
               tabindex="0"
               role="link"
               aria-label="Explore FinAI"
-            >
+             data-platform="web">
               <div class="app-top">
                 <div class="app-icon">
                   <img src="finai.png" alt="FinAI logo" />
@@ -1096,7 +1107,7 @@
               <div class="file-note">Web app · Installable PWA</div>
             </article>
             <article
-              class="app-card service-card"
+              class="app-card service-card" data-platform="service"
               style="--accent: #75e4cc"
               data-page="/website-creation/"
               tabindex="0"
@@ -1133,6 +1144,8 @@
               </div>
             </article>
           </div>
+          <p class="catalogue-empty" data-catalogue-empty role="status">No applications match that search. Try another name or choose a different platform.</p>
+        </div>
         </div>
       </section>
     </main>

@@ -37,4 +37,41 @@
     });
     link.setAttribute("rel", rel.join(" "));
   });
+  // Accessible catalogue search and platform filters (progressive enhancement).
+  var catalogue = document.querySelector('[data-catalogue]');
+  if (catalogue) {
+    var controls = catalogue.querySelector('.catalogue-tools');
+    var cards = Array.prototype.slice.call(catalogue.querySelectorAll('.app-card'));
+    var search = catalogue.querySelector('[data-catalogue-search]');
+    var filters = Array.prototype.slice.call(catalogue.querySelectorAll('[data-filter]'));
+    var empty = catalogue.querySelector('[data-catalogue-empty]');
+    var activeFilter = 'all';
+    function updateCatalogue() {
+      var query = (search && search.value || '').trim().toLowerCase();
+      var visible = 0;
+      cards.forEach(function (card) {
+        var platform = (card.getAttribute('data-platform') || '').split(/\s+/);
+        var matchesPlatform = activeFilter === 'all' || platform.indexOf(activeFilter) !== -1;
+        var matchesQuery = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+        var show = matchesPlatform && matchesQuery;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (empty) empty.classList.toggle('is-visible', visible === 0);
+    }
+    filters.forEach(function (button) {
+      button.addEventListener('click', function () {
+        activeFilter = button.getAttribute('data-filter') || 'all';
+        filters.forEach(function (item) {
+          var selected = item === button;
+          item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        });
+        updateCatalogue();
+      });
+    });
+    if (search) search.addEventListener('input', updateCatalogue);
+    if (controls) controls.hidden = false;
+    updateCatalogue();
+  }
+
 })();
