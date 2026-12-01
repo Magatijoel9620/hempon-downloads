@@ -721,6 +721,19 @@
           align-items: flex-start;
           flex-direction: column;
         }
+        .footer-inner > div:first-child {
+          display: contents;
+        }
+        .footer-inner > div:first-child > .brand {
+          order: 1;
+        }
+        .footer-inner > .footer-links {
+          order: 2;
+        }
+        .footer-copy {
+          order: 3;
+          margin-top: 0;
+        }
         .trust {
           gap: 12px;
         }

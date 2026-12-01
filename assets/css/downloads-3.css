@@ -285,6 +285,15 @@ body[data-page] .hg-nav-action:focus-visible::after {
   body[data-page="catalogue"] .catalogue-next-row { grid-template-columns: 1fr; }
   body[data-page="catalogue"] .catalogue-custom .button { width: 100%; }
   .hg-footer-picture, .hg-footer-picture img { width: 128px; }
+  body[data-page="catalogue"] [data-catalogue] { display:flex; flex-direction:column; }
+  body[data-page="catalogue"] .catalogue-next-row { display:contents; }
+  body[data-page="catalogue"] .catalogue-custom { order:1; margin-bottom:clamp(38px,5vw,58px); }
+  body[data-page="catalogue"] .section-heading { order:2; margin-bottom:0; }
+  body[data-page="catalogue"] .catalogue-tools { order:3; margin:28px 0 0; }
+  body[data-page="catalogue"] .catalogue-result-count { order:4; margin:0 2px 14px; }
+  body[data-page="catalogue"] .apps { order:5; }
+  body[data-page="catalogue"] .catalogue-coming { order:6; margin-top:24px; }
+  body[data-page="catalogue"] .catalogue-empty { order:7; }
 }
 @media (max-width: 480px) {
   body[data-page="catalogue"] .catalogue-next-row { gap: 10px; margin-top: 16px; }
