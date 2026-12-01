@@ -84,6 +84,7 @@
     var search = catalogue.querySelector("[data-catalogue-search]");
     var filters = Array.prototype.slice.call(catalogue.querySelectorAll("[data-filter]"));
     var empty = catalogue.querySelector("[data-catalogue-empty]");
+    var resultCount = catalogue.querySelector("[data-catalogue-count]");
     var activeFilter = "all";
     function updateCatalogue() {
       var query = (search && search.value || "").trim().toLowerCase();
@@ -96,6 +97,7 @@
         if (show) visible += 1;
       });
       if (empty) empty.classList.toggle("is-visible", visible === 0);
+      if (resultCount) resultCount.textContent = visible === 0 ? "No matching products or services." : "Showing " + visible + " of " + cards.length + " products and services.";
       return visible;
     }
     filters.forEach(function (button) {
@@ -143,6 +145,15 @@
     } else if (action === "service_enquiry_start") {
       capture("downloads_service_enquiry_started", { destination: href, placement: placement, page_path: window.location.pathname });
     }
+    if (action === "release_notes_open") {
+      capture("downloads_release_notes_opened", { app: app, destination: href, page_path: window.location.pathname });
+    }
+    if (link.matches(".install-steps a, [data-install-help]")) {
+      capture("downloads_install_help_opened", { app: app, page_path: window.location.pathname });
+    }
+    if (link.matches(".related-links a")) {
+      capture("downloads_related_product_opened", { destination: href, label: (link.textContent || "").trim(), source_page: window.location.pathname });
+    }
     if (link.matches(".hg-nav-action, .hg-mobile-action, .button.primary")) {
       capture("downloads_primary_cta_clicked", { label: (link.textContent || "").trim(), app: app, destination: href, placement: placement, page_path: window.location.pathname });
     }
@@ -187,5 +198,5 @@
   // PWA events are emitted only by browsers that expose actual install lifecycle events.
   window.addEventListener("beforeinstallprompt", function () { capture("downloads_pwa_install_available", { page_type: pageType, page_path: window.location.pathname }); });
   window.addEventListener("appinstalled", function () { capture("downloads_pwa_installed", { page_type: pageType, page_path: window.location.pathname }); });
-  capture("downloads_funnel_page_viewed", { page_type: pageType, page_path: window.location.pathname, page_title: document.title });
+  capture("downloads_funnel_page_viewed", { page_type: pageType, page_path: window.location.pathname, page_title: document.title, site_version: "3.0" });
 })();

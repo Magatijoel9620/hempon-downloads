@@ -164,6 +164,72 @@ button.button:focus-visible {
   column-gap: clamp(12px, 2vw, 22px);
 }
 
+.footer-inner .footer-links a {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.footer-inner .footer-links a::after {
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(.5);
+  transform-origin: center;
+  transition: transform var(--hg-motion-fast) var(--hg-ease);
+}
+
+.footer-inner .footer-links a:hover::after,
+.footer-inner .footer-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.footer-inner .footer-link-icon {
+  display: inline-block;
+  transition: transform var(--hg-motion-fast) var(--hg-ease);
+}
+
+.footer-inner .footer-links a:hover .footer-link-icon,
+.footer-inner .footer-links a:focus-visible .footer-link-icon {
+  transform: translateX(4px);
+}
+
+.footer-inner .footer-copy-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-inner .footer-copy-link:hover,
+.footer-inner .footer-copy-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.announcement a {
+  color: var(--hg-lime, var(--mint));
+  text-decoration: none;
+}
+
+.announcement a:hover,
+.announcement a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.button [aria-hidden="true"] {
+  display: inline-block;
+  transition: transform var(--hg-motion-fast) var(--hg-ease);
+}
+
+.button:hover [aria-hidden="true"],
+.button:focus-visible [aria-hidden="true"] {
+  transform: translateX(4px);
+}
+
 /* Keep form controls within their responsive parent containers. */
 :where(input, textarea, select, button) {
   max-width: 100%;
@@ -190,6 +256,14 @@ button.button:focus-visible {
 
   .footer-links {
     flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-inner .footer-links a::after,
+  .footer-inner .footer-link-icon,
+  .button [aria-hidden="true"] {
+    transition-duration: 0.01ms;
   }
 }
 

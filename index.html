@@ -1,8 +1,4 @@
 <!doctype html>
-<!doctype html>
-
-<!doctype html>
-
 <html lang="en">
   <head>
     <link crossorigin="" href="https://us.i.posthog.com" rel="preconnect" />
@@ -856,15 +852,16 @@
           "@type": "Organization",
           "name": "Hempon Group",
           "url": "https://www.hempongroup.co.ke/",
-          "logo": "https://downloads.hempongroup.co.ke/HG.png"
+          "logo": "https://downloads.hempongroup.co.ke/monogram.png"
         }
       }
     </script>
-  </head>
+  <link href="/assets/css/downloads-3.css" rel="stylesheet"/>
+</head>
   <body data-page="catalogue">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="announcement">
-      Official app downloads. <span>Built by Hempon Group.</span>
+      Official app downloads. Built by <a href="https://www.hempongroup.co.ke/">Hempon Group</a>.
     </div>
     <header class="hg-site-header" data-site-header="">
       <div class="container nav hg-nav-pill">
@@ -872,16 +869,8 @@
           aria-label="Hempon Group home"
           class="brand hg-brand"
           href="https://www.hempongroup.co.ke/"
-          ><picture class="hg-optimized-picture"
-            ><source srcset="HG.webp" type="image/webp" />
-            <img
-              alt="Hempon Group logo"
-              decoding="async"
-              fetchpriority="high"
-              height="1254"
-              src="HG.png"
-              width="1254" /></picture
-          ><span class="brand-name"
+          ><picture class="hg-optimized-picture"><source srcset="monogram.webp" type="image/webp"/><img alt="" decoding="async" fetchpriority="high" width="4096" height="4096" src="monogram.png"/></picture>
+          <span class="brand-name"
             >HEMPON GROUP<small class="brand-sub"
               >Software &amp; Technology</small
             ></span
@@ -973,9 +962,9 @@
           </p>
           <div class="actions">
             <a class="button primary" href="#apps"
-              >Explore the apps <span aria-hidden="true">↘</span></a
+              >Explore the collection <span aria-hidden="true">↘</span></a
             ><a class="button secondary" href="/website-creation/"
-              >Need a website? ↗</a
+              >Need a website? <span aria-hidden="true" class="arrow-push-icon">↗</span></a
             >
           </div>
           <div class="trust">
@@ -987,6 +976,22 @@
       </section>
       <section class="section" id="apps">
         <div class="container" data-catalogue="">
+          <div class="catalogue-intro-row">
+            <div class="catalogue-intro-copy"><span class="catalogue-overline">Made for the work that matters</span><strong>One collection. Different ways to move forward.</strong><span>Explore the product, choose how to access it, and find the official support path.</span></div>
+            <div class="catalogue-coverage" aria-label="Catalogue coverage"><span><b>5</b> products</span><span><b>3</b> Android apps</span><span><b>2</b> web apps</span></div>
+          </div>
+          <div class="catalogue-next-row">
+            <div class="catalogue-custom">
+              <span class="catalogue-next-kicker">Have something specific in mind?</span>
+              <h3>Need a tool built around your workflow?</h3>
+              <p>Tell us what you are trying to solve. We also take on tailored software and digital product projects beyond the apps listed here.</p>
+              <a class="button secondary arrow-push" data-analytics="service_enquiry_start" href="https://wa.me/254738219953?text=Hello%20Hempon%20Group%2C%20I%20would%20like%20to%20discuss%20a%20custom%20software%20or%20digital%20product%20idea." rel="noopener" target="_blank">Discuss a custom solution <span aria-hidden="true" class="arrow-push-icon">↗</span></a>
+            </div>
+            <div class="catalogue-coming">
+              <span class="coming-indicator" aria-hidden="true"></span>
+              <div><span class="catalogue-next-kicker">The collection keeps growing</span><strong>More tools are on the way.</strong><p>New Hempon products and improvements will appear here as they are ready.</p></div>
+            </div>
+          </div>
           <div class="section-heading">
             <div>
               <div class="kicker">The Hempon collection</div>
@@ -1051,15 +1056,13 @@
               </button>
             </div>
           </div>
+          <p class="catalogue-result-count" data-catalogue-count aria-live="polite">Showing all products and services.</p>
           <div class="apps">
             <article
               aria-label="Explore Farmora"
               class="app-card"
-              data-page="/farmora/"
               data-platform="android web"
-              role="link"
               style="--accent: #8be0a9"
-              tabindex="0"
             >
               <div class="app-top">
                 <div class="app-icon">
@@ -1089,21 +1092,21 @@
               <div class="card-actions">
                 <a class="button download" data-app="Farmora" href="/farmora/"
                   >View official download page
-                  <span aria-hidden="true">↗</span></a
+                  <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 ><a
                   class="button webapp"
                   data-analytics="web_app_open"
                   href="https://farmora.hempongroup.co.ke/"
                   rel="noopener"
                   target="_blank"
-                  >Open Farmora web app ↗</a
+                  >Open Farmora web app <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 ><a
                   class="more-info"
                   data-analytics="portfolio_details"
                   href="https://portfolio.hempongroup.co.ke/projects/farmora"
                   rel="noopener"
                   target="_blank"
-                  >More about Farmora <span aria-hidden="true">↗</span></a
+                  >More about Farmora <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 >
               </div>
               <div class="file-note">
@@ -1113,11 +1116,8 @@
             <article
               aria-label="Explore Landlord Ledger"
               class="app-card"
-              data-page="/landlord-ledger/"
               data-platform="android web"
-              role="link"
               style="--accent: #c9a4ff"
-              tabindex="0"
             >
               <div class="app-top">
                 <div class="app-icon">
@@ -1150,14 +1150,14 @@
                   data-app="Landlord Ledger"
                   href="/landlord-ledger/"
                   >View official download page
-                  <span aria-hidden="true">↗</span></a
+                  <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 ><a
                   class="button webapp"
                   data-analytics="web_app_open"
                   href="https://ledger.hempongroup.co.ke/"
                   rel="noopener"
                   target="_blank"
-                  >Open Landlord Ledger web app ↗</a
+                  >Open Landlord Ledger web app <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 ><a
                   class="more-info"
                   data-analytics="portfolio_details"
@@ -1165,7 +1165,7 @@
                   rel="noopener"
                   target="_blank"
                   >More about Landlord Ledger
-                  <span aria-hidden="true">↗</span></a
+                  <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 >
               </div>
               <div class="file-note">
@@ -1175,11 +1175,8 @@
             <article
               aria-label="Explore InvoiceEasy"
               class="app-card"
-              data-page="/invoice-easy/"
               data-platform="android"
-              role="link"
               style="--accent: #69d8ef"
-              tabindex="0"
             >
               <div class="app-top">
                 <div class="app-icon">
@@ -1212,14 +1209,14 @@
                   data-app="InvoiceEasy"
                   href="/invoice-easy/"
                   >View official download page
-                  <span aria-hidden="true">↗</span></a
+                  <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 ><a
                   class="more-info"
                   data-analytics="portfolio_details"
                   href="https://portfolio.hempongroup.co.ke/projects/flutter-invoice-app"
                   rel="noopener"
                   target="_blank"
-                  >More about InvoiceEasy <span aria-hidden="true">↗</span></a
+                  >More about InvoiceEasy <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 >
               </div>
               <div class="file-note">APK installer · Android</div>
@@ -1227,22 +1224,19 @@
             <article
               aria-label="Explore DevPilot"
               class="app-card"
-              data-page="/devpilot/"
               data-platform="web"
-              role="link"
               style="--accent: #8b72ff"
-              tabindex="0"
             >
               <div class="app-top">
                 <div class="app-icon">
-                  <picture class="hg-optimized-picture"
-                    ><source srcset="HG.webp" type="image/webp" />
+                  <picture class="hg-optimized-picture">
+                    <source srcset="HG_backup.webp" type="image/webp" />
                     <img
                       alt="Hempon Group logo for DevPilot"
                       decoding="async"
                       height="1254"
                       loading="lazy"
-                      src="HG.png"
+                      src="HG_backup.png"
                       width="1254"
                   /></picture>
                 </div>
@@ -1265,14 +1259,14 @@
                   href="https://devpilot.hempongroup.co.ke/"
                   rel="noopener"
                   target="_blank"
-                  >Open DevPilot ↗</a
+                  >Open DevPilot <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 ><a
                   class="more-info"
                   data-analytics="portfolio_details"
                   href="https://portfolio.hempongroup.co.ke/projects/building-devpilot-personal-productivity-app"
                   rel="noopener"
                   target="_blank"
-                  >Explore DevPilot <span aria-hidden="true">↗</span></a
+                  >Explore DevPilot <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 >
               </div>
               <div class="file-note">Web app · Installable PWA</div>
@@ -1280,11 +1274,8 @@
             <article
               aria-label="Explore FinAI"
               class="app-card"
-              data-page="/finai/"
               data-platform="web"
-              role="link"
               style="--accent: #9d7bff"
-              tabindex="0"
             >
               <div class="app-top">
                 <div class="app-icon">
@@ -1318,14 +1309,14 @@
                   href="https://finai.hempongroup.co.ke/"
                   rel="noopener"
                   target="_blank"
-                  >Open FinAI ↗</a
+                  >Open FinAI <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 ><a
                   class="more-info"
                   data-analytics="portfolio_details"
                   href="https://portfolio.hempongroup.co.ke/projects/fintrack-ai"
                   rel="noopener"
                   target="_blank"
-                  >Explore FinAI <span aria-hidden="true">↗</span></a
+                  >Explore FinAI <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 >
               </div>
               <div class="file-note">Web app · Installable PWA</div>
@@ -1333,11 +1324,8 @@
             <article
               aria-label="Explore website creation services"
               class="app-card service-card"
-              data-page="/website-creation/"
               data-platform="service"
-              role="link"
               style="--accent: #75e4cc"
-              tabindex="0"
             >
               <div class="app-top">
                 <div aria-hidden="true" class="app-icon service-icon">↗</div>
@@ -1355,14 +1343,14 @@
               </ul>
               <div class="card-actions">
                 <a class="button download" href="/website-creation/"
-                  >Explore website services <span aria-hidden="true">↗</span></a
+                  >Explore website services <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 ><a
                   class="more-info"
                   data-analytics="portfolio_details"
                   href="https://portfolio.hempongroup.co.ke/"
                   rel="noopener"
                   target="_blank"
-                  >View our portfolio <span aria-hidden="true">↗</span></a
+                  >View our portfolio <span aria-hidden="true" class="arrow-push-icon">↗</span></a
                 >
               </div>
               <div class="file-note">
@@ -1381,19 +1369,11 @@
       <div class="container footer-inner">
         <div>
           <a class="brand" href="https://www.hempongroup.co.ke/"
-            ><picture class="hg-optimized-picture"
-              ><source srcset="HG.webp" type="image/webp" />
-              <img
-                alt=""
-                decoding="async"
-                height="1254"
-                loading="lazy"
-                src="HG.png"
-                width="1254" /></picture
+            ><picture class="hg-footer-picture"><source srcset="footer.webp" type="image/webp"/><img alt="Hempon Group" decoding="async" loading="lazy" width="4096" height="4096" src="footer.png"/></picture
             ><span class="brand-name">HEMPON GROUP</span></a
           >
           <div class="footer-copy">
-            © <span id="year"></span> Hempon Group. All rights reserved.
+            <span>© <span id="year"></span> <a class="footer-copy-link" href="https://www.hempongroup.co.ke/">Hempon Group</a>. All rights reserved.</span>
           </div>
         </div>
         <nav aria-label="Footer navigation" class="footer-links">
@@ -1409,13 +1389,13 @@
             href="https://portfolio.hempongroup.co.ke/projects"
             rel="noopener"
             target="_blank"
-            >Portfolio ↗</a
+            >Portfolio <span aria-hidden="true" class="footer-link-icon">↗</span></a
           >
           <a
             href="https://www.hempongroup.co.ke/"
             rel="noopener"
             target="_blank"
-            >Website ↗</a
+            >Website <span aria-hidden="true" class="footer-link-icon">↗</span></a
           >
         </nav>
       </div>
@@ -1437,20 +1417,6 @@
         }),
       );
       // Respect the visitor's motion preference; native CSS handles reduced motion.
-      document.querySelectorAll(".app-card[data-page]").forEach((card) => {
-        const navigate = (event) => {
-          if (event.target.closest("a, button")) return;
-          window.location.href = card.dataset.page;
-        };
-        card.addEventListener("click", navigate);
-        card.addEventListener("keydown", (event) => {
-          if (event.target !== card) return;
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            window.location.href = card.dataset.page;
-          }
-        });
-      });
       document.querySelectorAll(".app-card").forEach((card) => {
         card.addEventListener("pointermove", (event) => {
           if (
