@@ -195,6 +195,55 @@
     });
   }
 
+  // WhatsApp CTAs: apply a consistent conversion treatment without changing destinations.
+  document.querySelectorAll('a[href*="wa.me/"], a[href*="whatsapp.com/"]').forEach(function (link) {
+    link.classList.add("whatsapp-cta");
+    if (!link.querySelector(".arrow-push-icon")) {
+      var arrow = document.createElement("span");
+      arrow.className = "arrow-push-icon";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      link.appendChild(arrow);
+    }
+  });
+
+  // Lightweight, once-only scroll and text reveals using IntersectionObserver.
+  // Elements are only hidden after JS is running; without IO they remain visible.
+  if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
+
+    function prepareReveal(element, attribute, delay) {
+      if (!element || element.hasAttribute(attribute)) return;
+      element.setAttribute(attribute, "");
+      if (delay) element.style.setProperty(attribute === "data-text-reveal" ? "--text-delay" : "--reveal-delay", delay + "ms");
+      revealObserver.observe(element);
+    }
+
+    // Hero copy enters in a short editorial sequence; primary actions are not delayed.
+    document.querySelectorAll(".hero .eyebrow, .hero h1, .hero .hero-copy, .hero .trust").forEach(function (element, index) {
+      prepareReveal(element, "data-text-reveal", Math.min(index * 90, 270));
+    });
+
+    // Section headings and explanatory copy reveal before their supporting content.
+    document.querySelectorAll("main section, main .section, main .section-panel, main .access-card").forEach(function (section) {
+      var heading = section.querySelector(".section-heading, h2, .kicker");
+      var copy = section.querySelector(".section-description, .muted, .section-intro");
+      if (heading) prepareReveal(heading, "data-text-reveal", 0);
+      if (copy && copy !== heading) prepareReveal(copy, "data-text-reveal", 90);
+    });
+
+    // Cards and panels receive a restrained stagger for a composed scroll rhythm.
+    document.querySelectorAll("main .app-card, main .panel, main .web-access-card, main .access-card, main .feature-card").forEach(function (element, index) {
+      prepareReveal(element, "data-scroll-reveal", (index % 4) * 85);
+    });
+  }
+
   // PWA events are emitted only by browsers that expose actual install lifecycle events.
   window.addEventListener("beforeinstallprompt", function () { capture("downloads_pwa_install_available", { page_type: pageType, page_path: window.location.pathname }); });
   window.addEventListener("appinstalled", function () { capture("downloads_pwa_installed", { page_type: pageType, page_path: window.location.pathname }); });

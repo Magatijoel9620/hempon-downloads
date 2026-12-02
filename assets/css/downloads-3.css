@@ -285,15 +285,6 @@ body[data-page] .hg-nav-action:focus-visible::after {
   body[data-page="catalogue"] .catalogue-next-row { grid-template-columns: 1fr; }
   body[data-page="catalogue"] .catalogue-custom .button { width: 100%; }
   .hg-footer-picture, .hg-footer-picture img { width: 128px; }
-  body[data-page="catalogue"] [data-catalogue] { display:flex; flex-direction:column; }
-  body[data-page="catalogue"] .catalogue-next-row { display:contents; }
-  body[data-page="catalogue"] .catalogue-custom { order:1; margin-bottom:clamp(38px,5vw,58px); }
-  body[data-page="catalogue"] .section-heading { order:2; margin-bottom:0; }
-  body[data-page="catalogue"] .catalogue-tools { order:3; margin:28px 0 0; }
-  body[data-page="catalogue"] .catalogue-result-count { order:4; margin:0 2px 14px; }
-  body[data-page="catalogue"] .apps { order:5; }
-  body[data-page="catalogue"] .catalogue-coming { order:6; margin-top:24px; }
-  body[data-page="catalogue"] .catalogue-empty { order:7; }
 }
 @media (max-width: 480px) {
   body[data-page="catalogue"] .catalogue-next-row { gap: 10px; margin-top: 16px; }
@@ -324,4 +315,78 @@ body[data-page] .hg-mobile-action:focus-visible::after {
 body[data-page] .hg-mobile-action::after {
   content: "↗";
   margin-left: 7px;
+}
+
+
+/* WhatsApp conversion actions — reserve WhatsApp green for direct conversations. */
+body[data-page] a[href*="wa.me/"],
+body[data-page] a[href*="whatsapp.com/"] {
+  --wa-green: #25D366;
+  --wa-hover: #1DA851;
+  --wa-pressed: #128C4A;
+}
+body[data-page] a.whatsapp-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #07140C !important;
+  background: var(--wa-green, #25D366) !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 10px 28px rgba(37,211,102,.16);
+  text-decoration: none;
+  transition: background-color 180ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(.2,.75,.25,1);
+}
+body[data-page] a.whatsapp-cta:hover,
+body[data-page] a.whatsapp-cta:focus-visible {
+  background: var(--wa-hover, #1DA851) !important;
+  box-shadow: 0 14px 34px rgba(37,211,102,.24);
+  transform: translateY(-2px);
+}
+body[data-page] a.whatsapp-cta:active {
+  background: var(--wa-pressed, #128C4A) !important;
+  transform: translateY(0) scale(.985);
+}
+body[data-page] a.whatsapp-cta .arrow-push-icon {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+body[data-page] a.whatsapp-cta:hover .arrow-push-icon,
+body[data-page] a.whatsapp-cta:focus-visible .arrow-push-icon {
+  transform: translate(3px,-2px);
+}
+
+/* Scroll reveals are opt-in via JS, so content remains visible if scripting is unavailable. */
+body[data-page] [data-scroll-reveal] {
+  opacity: 0;
+  transform: translate3d(0,22px,0);
+  transition: opacity 620ms cubic-bezier(.2,.75,.25,1), transform 620ms cubic-bezier(.2,.75,.25,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+body[data-page] [data-scroll-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+body[data-page] [data-text-reveal] {
+  opacity: 0;
+  transform: translate3d(0,14px,0);
+  transition: opacity 560ms cubic-bezier(.2,.75,.25,1), transform 560ms cubic-bezier(.2,.75,.25,1);
+  transition-delay: var(--text-delay, 0ms);
+}
+body[data-page] [data-text-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  body[data-page] [data-scroll-reveal],
+  body[data-page] [data-text-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+  body[data-page] a.whatsapp-cta,
+  body[data-page] a.whatsapp-cta .arrow-push-icon { transition: none !important; }
 }
